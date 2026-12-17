@@ -31,7 +31,7 @@ from .screen.classifier import EMPTY, PieceClassifier
 from .screen.reader import BoardNotFound, _placement, image_to_square, locate, read_board
 from . import training as tr
 from .physical import Pickup, match_by_colours, position_from
-from .screen.board_model import SquareModel, colour_model_path, model_path
+from .screen.board_model import SquareModel, colour_model_path, colour_of, model_path
 from .screen.vision_classifier import (NOT_START, VisionClassifier, _tones, board_path, board_view,
                                        looks_like_start, vision_path)
 from .vision.featureprint import FeaturePrintError, available as vision_available
@@ -216,6 +216,8 @@ def match_game(previous: chess.Board, read: chess.Board, unsure: Set[chess.Squar
 MIN_SQUARE_PIXELS = 14  # below this the pieces are too small to read (Small photos give about 19-22)
 
 
+MIN_TRAIN_SQUARE_PIXELS = 18  # training photos: enough detail to learn from
+TRAIN_MISMATCH_LIMIT = 4       # squares a training photo may differ (empty/white/black) from its plan
 PHYSICAL_EDGE = 0.005  # a physical board's near pieces must be wholly in the photo
 
 
@@ -292,6 +294,7 @@ class PhotoAnalyzer:
         self.training = tr.TrainingSession.load(calibration.parent / "training")
         self.training_running = False
         self._games_since_train = 0          # game photos labelled since the reader was last trained
+        self._train_refused: Dict[int, List[str]] = {}  # arrangement -> squares that differed at its last pinch
         # Physical boards: a game being picked up halfway (evidence over pinches), whether the
         # game's history can be trusted to label photos, and which way round the board is.
         self.pickup: Optional[Pickup] = None
@@ -821,14 +824,30 @@ class PhotoAnalyzer:
             raise PhotoError(cut + " Not saved.")
         t = self.training
         white_at_bottom = t.side == "white"
+        square_px = board_square_pixels(quad)
+        if square_px < MIN_TRAIN_SQUARE_PIXELS:
+            raise PhotoError(f"Too far away to learn from ({round(square_px)} px per square): "
+                             "come a little closer and pinch again. Not saved.")
         truth = tr.square_labels(t.fen, white_at_bottom)
         pieces = sum(1 for l in truth if l != EMPTY)
         right, notes = None, []
         if self.board_vision is not None:  # how the current reader does on it, before training
             guesses = self.board_vision.classify_board(board_view(img, quad))
             read = [g.label for row in guesses for g in row]
+            # Only good photos are kept: one where many squares don't even match as empty /
+            # white / black is usually an arrangement set up differently, or a poor photo. Pinching
+            # again with the same squares differing means the board is right and the reader
+            # wrong: that photo is worth learning from, so it's kept.
+            differ = sorted(chess.square_name(image_to_square(i // 8, i % 8, white_at_bottom))
+                            for i in range(64) if colour_of(truth[i]) != colour_of(read[i]))
+            if len(differ) > TRAIN_MISMATCH_LIMIT and differ != self._train_refused.get(t.n):
+                self._train_refused = {t.n: differ}
+                raise PhotoError(f"Not saved: {len(differ)} squares don't match arrangement {t.n} "
+                                 f"({' '.join(differ[:8])}{' …' if len(differ) > 8 else ''}). Check them "
+                                 "and pinch again (if they're right, pinching again saves it).")
             right, notes = tr.describe_misreads(truth, read, white_at_bottom)
             t.focus = tr.update_focus(t.focus, truth, read)  # the next arrangements aim at these
+        self._train_refused = {}
         t.add_example(data, quad, white_at_bottom)
         done = t.n
         t.last = {"ok": True, "n": done, "pieces": pieces, "right": right, "misreads": notes[:6],

@@ -88,6 +88,27 @@ class TrainingModeTests(unittest.TestCase):
             a.stop_training()
             self.assertFalse(a.info()["training"]["active"])
 
+    def test_a_training_photo_that_doesnt_match_is_refused_once(self):
+        """Many squares differing from the plan: not saved; the same squares again: saved."""
+        class EmptyReader:  # reads every square as empty: about 30 squares differ
+            model = colour_model = None
+
+            def classify_board(self, view):
+                return [[type("G", (), {"label": "."})() for _ in range(8)] for _ in range(8)]
+
+        with tempfile.TemporaryDirectory() as tmp:
+            a = PhotoAnalyzer(StateBox(), self.engine, [chess.WHITE], Path(tmp) / "glasses.npz",
+                              think_time=0.1, log=lambda _: None, use_vision=False)
+            a.start_training("white")
+            a.board_vision = EmptyReader()
+            first = a.handle(photo_bytes("blue-start-white-screen.png"))
+            self.assertFalse(first.ok)
+            self.assertIn("don't match arrangement 1", first.message)
+            self.assertEqual(len(a.training.examples()), 0)
+            again = a.handle(photo_bytes("blue-start-white-screen.png"))
+            self.assertTrue(again.ok, again.message)
+            self.assertEqual(len(a.training.examples()), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

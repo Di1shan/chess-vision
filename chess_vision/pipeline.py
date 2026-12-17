@@ -54,10 +54,13 @@ class Page:
     svg: str
     white_eval: Optional[float] = None  # pawns, + = White ahead (mate counts as ±10)
     colours: int = 0  # lens palette size (0: the default); fewer colours reach the glasses sooner
+    move: str = ""      # the move in UCI (e2e4), for the glasses web app to draw itself
+    board_fen: str = "" # the pieces the move is played from (for the threat: the opponent to move)
 
     def public(self) -> dict:
         return {"key": self.key, "label": self.label, "san": self.san,
-                "score": self.score, "description": self.description}
+                "score": self.score, "description": self.description,
+                "move": self.move, "board_fen": self.board_fen}
 
 
 def white_pawns(score) -> Optional[float]:
@@ -82,7 +85,8 @@ def book_pages(board: chess.Board, book: Sequence[Tuple[str, str]], engine: Engi
         label = f"Book {i}/{len(book)}" if len(book) > 1 else "Book"
         ctx = analyse_move(board, move)
         svg = render(ctx, select_window(ctx, view), eval_text=score, theme=BOOK_THEME, badge=label, subtitle=name)
-        pages.append(Page(f"book{i}", label, board.san(move), score, name, svg, white_eval=white_pawns(pov)))
+        pages.append(Page(f"book{i}", label, board.san(move), score, name, svg, white_eval=white_pawns(pov),
+                          move=move.uci(), board_fen=board.board_fen()))
     return pages
 
 
@@ -108,7 +112,8 @@ def suggest_pages(board: chess.Board, engine: Engine, think_time: float = 0.5,
         svg = render(ctx, select_window(ctx, view), eval_text=rec.score,
                      badge=label if len(recs) > 1 else None, subtitle=note)
         pages.append(Page(f"alt{i}", label, rec.san, rec.score, note or describe_move(ctx), svg,
-                          white_eval=white_pawns(rec.pov_score)))
+                          white_eval=white_pawns(rec.pov_score), move=rec.move.uci(),
+                          board_fen=board.board_fen()))
     if threat:
         page = threat_page(board, engine, think_time, view)
         if page:
@@ -138,4 +143,5 @@ def threat_page(board: chess.Board, engine: Engine, think_time: float,
     score = format_score(rec.pov_score, board.turn) if rec.pov_score is not None else ""
     ctx = analyse_move(passed, rec.move)
     svg = render(ctx, select_window(ctx, perspective), eval_text=score, theme=THREAT_THEME, badge="Threat")
-    return Page("threat", "Threat", rec.san, score, "Threat: " + describe_move(ctx), svg)
+    return Page("threat", "Threat", rec.san, score, "Threat: " + describe_move(ctx), svg,
+                move=rec.move.uci(), board_fen=passed.board_fen())

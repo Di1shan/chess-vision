@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess Vision</title>
+<style>
+  /* The display is additive: black adds no light (it's see-through). */
+  html, body { margin: 0; height: 100%; background: #000; color: #fff;
+               font-family: system-ui, -apple-system, Helvetica, sans-serif; overflow: hidden; }
+  main { display: flex; flex-direction: column; align-items: center; height: 100vh;
+         box-sizing: border-box; padding: 2.5vh 5vw 2vh; gap: 1.2vh; }
+  #head { display: flex; align-items: baseline; gap: 2.4vw; font-size: 5vh; font-weight: 650;
+          min-height: 6vh; white-space: nowrap; }
+  #label { color: #7FA89D; font-size: 3.4vh; font-weight: 500; }
+  #score { color: #5BD8FF; font-size: 4vh; font-weight: 600; }
+  #board { width: 68vh; height: 68vh; flex: none; }
+  #note { font-size: 3vh; color: #D6DEEA; text-align: center; min-height: 3.6vh; max-width: 90vw;
+          overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #status { font-size: 2.9vh; color: #9FE8FF; text-align: center; min-height: 3.4vh; max-width: 92vw; }
+  #status.bad { color: #FFB45C; }
+  video, canvas { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <div id="head"><span id="label"></span><span id="san">Chess Vision</span><span id="score"></span></div>
+  <svg id="board" viewBox="0 0 600 600" role="img" aria-label="Chess board"></svg>
+  <div id="note"></div>
+  <div id="status">Pinch to read the board</div>
+</main>
+<video id="video" playsinline muted></video>
+<canvas id="canvas"></canvas>
+<script src="app.js?v=6"></script>
+</body>
+</html>

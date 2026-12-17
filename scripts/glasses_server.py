@@ -62,6 +62,9 @@ from chess_vision.photo import PhotoAnalyzer  # noqa: E402
 from chess_vision.screen import calibration_path  # noqa: E402
 from chess_vision.screen.watcher import DemoCycler, StateBox  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import webapp_server  # noqa: E402  (the glasses web app's door, started with this server)
+
 SERVICE_TYPE = "_chessvision._tcp"
 CAPTURES = ROOT / "captures"
 LOGS = ROOT / "logs"
@@ -200,6 +203,7 @@ def make_handler(box: StateBox, analyzer: Optional[PhotoAnalyzer] = None, phone:
             elif path == "/info":
                 info = analyzer.info() if analyzer else {"demo": True}
                 info["phone"] = phone.public()
+                info["webapp"] = webapp_server.webapp_info()
                 info["page_pick"] = {"key": phone.page_key, "id": phone.page_id}
                 self._json(info)
             elif path == "/photo/last.jpg":
@@ -321,6 +325,7 @@ def main() -> int:
     p.add_argument("--every", type=float, default=15.0, help="seconds per demo position")
     p.add_argument("--name", default="Chess Vision", help="name shown to the iPhone app")
     p.add_argument("--no-log", action="store_true", help="don't write logs/run-….log")
+    p.add_argument("--no-webapp", action="store_true", help="don't start the glasses web app or Tailscale")
     args = p.parse_args()
     if not args.no_log:
         log_path = RunLog.start()
@@ -338,6 +343,9 @@ def main() -> int:
                                  auto_side=args.me == "auto")
 
     server = ThreadingHTTPServer(("0.0.0.0", args.port), make_handler(box, analyzer))
+    # The glasses web app (on the Meta Ray-Ban Display) reaches the Mac through Tailscale Funnel.
+    webapp, tailscaled = (None, None) if args.demo or args.no_webapp else \
+        webapp_server.start_webapp(args.port, log=lambda m: print(m, flush=True))
     bonjour = advertise(args.port, args.name)
     # Treat `kill` like Ctrl+C so the Bonjour announcement is always withdrawn.
     signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(KeyboardInterrupt()))
@@ -361,6 +369,9 @@ def main() -> int:
             analyzer.engine.close()
             print("Stockfish stopped.", flush=True)
         bonjour.terminate()
+        if webapp is not None:
+            webapp.shutdown()
+        webapp_server.stop_tailscale(tailscaled)
         server.server_close()
     return 0
 
