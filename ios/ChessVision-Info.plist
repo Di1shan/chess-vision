@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>chessvision</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>chessvision</string>
+			</array>
+		</dict>
+	</array>
+	<key>MWDAT</key>
+	<dict>
+		<key>Analytics</key>
+		<dict>
+			<key>OptOut</key>
+			<true/>
+		</dict>
+		<key>AppLinkURLScheme</key>
+		<string>chessvision://</string>
+		<key>ClientToken</key>
+		<string></string>
+		<key>MetaAppID</key>
+		<string>0</string>
+		<key>TeamID</key>
+		<string>$(DEVELOPMENT_TEAM)</string>
+	</dict>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Chess Vision connects to your Meta glasses over Bluetooth to show move suggestions.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_chessvision._tcp</string>
+		<string>_bonjour._tcp</string>
+	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>Chess Vision takes a photo with your glasses when you pinch, to read a physical chessboard.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Chess Vision finds the Chess Vision server on your Mac over your Wi-Fi network.</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>bluetooth-central</string>
+		<string>bluetooth-peripheral</string>
+		<string>processing</string>
+		<string>audio</string>
+	</array>
+</dict>
+</plist>

@@ -1,0 +1,15 @@
+# Personal data: photos, trained models, games (kept on this Mac only)
+captures/
+calibration/
+logs/
+
+# Builds and caches
+build/
+mac/build/
+ios/build/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+xcuserdata/
+*.xcuserstate

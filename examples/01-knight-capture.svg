@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+<rect width="600" height="600" fill="#000000"/>
+<text x="36.0" y="70.0" font-family="system-ui, -apple-system, Helvetica, sans-serif" font-size="54.0" font-weight="500" fill="#FFFFFF">Nxe5</text>
+<text x="38.0" y="104.0" font-family="system-ui, -apple-system, Helvetica, sans-serif" font-size="24.0" fill="#9FE8FF">Knight f3 → e5  ·  takes pawn</text>
+<text x="565.0" y="66.0" text-anchor="end" font-family="system-ui, -apple-system, Helvetica, sans-serif" font-size="30.0" font-weight="500" fill="#FFD34D">+0.4</text>
+<rect x="146.0" y="118.0" width="86.0" height="86.0" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+<rect x="146.0" y="204.0" width="86.0" height="86.0" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+<rect x="146.0" y="290.0" width="86.0" height="86.0" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+<rect x="146.0" y="376.0" width="86.0" height="86.0" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+<rect x="146.0" y="462.0" width="86.0" height="86.0" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+<rect x="232.0" y="118.0" width="86.0" height="86.0" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+<rect x="232.0" y="204.0" width="86.0" height="86.0" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+<rect x="232.0" y="290.0" width="86.0" height="86.0" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+<rect x="232.0" y="376.0" width="86.0" height="86.0" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+<rect x="232.0" y="462.0" width="86.0" height="86.0" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+<rect x="318.0" y="118.0" width="86.0" height="86.0" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+<rect x="318.0" y="204.0" width="86.0" height="86.0" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+<rect x="318.0" y="290.0" width="86.0" height="86.0" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+<rect x="318.0" y="376.0" width="86.0" height="86.0" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+<rect x="318.0" y="462.0" width="86.0" height="86.0" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+<rect x="404.0" y="118.0" width="86.0" height="86.0" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+<rect x="404.0" y="204.0" width="86.0" height="86.0" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+<rect x="404.0" y="290.0" width="86.0" height="86.0" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+<rect x="404.0" y="376.0" width="86.0" height="86.0" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+<rect x="404.0" y="462.0" width="86.0" height="86.0" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+<rect x="320.5" y="378.5" width="81.0" height="81.0" fill="#4FD1FF" fill-opacity="0.220" stroke="#4FD1FF" stroke-opacity="1.0" stroke-width="5.0"/>
+<rect x="234.5" y="206.5" width="81.0" height="81.0" fill="#7CFC8A" fill-opacity="0.220" stroke="#7CFC8A" stroke-opacity="1.0" stroke-width="5.0"/>
+<text x="361.0" y="164.4" text-anchor="middle" dominant-baseline="central" font-family="'Apple Symbols', 'Segoe UI Symbol', 'DejaVu Sans', serif" font-size="63.6" fill="#FF9E5E" opacity="0.4">♞︎</text>
+<text x="275.0" y="250.4" text-anchor="middle" dominant-baseline="central" font-family="'Apple Symbols', 'Segoe UI Symbol', 'DejaVu Sans', serif" font-size="63.6" fill="#FF9E5E" opacity="1.0">♟︎</text>
+<text x="275.0" y="336.4" text-anchor="middle" dominant-baseline="central" font-family="'Apple Symbols', 'Segoe UI Symbol', 'DejaVu Sans', serif" font-size="63.6" fill="#FFFFFF" opacity="0.4">♟︎</text>
+<text x="361.0" y="422.4" text-anchor="middle" dominant-baseline="central" font-family="'Apple Symbols', 'Segoe UI Symbol', 'DejaVu Sans', serif" font-size="63.6" fill="#FFFFFF" opacity="1.0">♞︎</text>
+<text x="447.0" y="508.4" text-anchor="middle" dominant-baseline="central" font-family="'Apple Symbols', 'Segoe UI Symbol', 'DejaVu Sans', serif" font-size="63.6" fill="#FFFFFF" opacity="0.4">♟︎</text>
+<text x="361.0" y="508.4" text-anchor="middle" dominant-baseline="central" font-family="'Apple Symbols', 'Segoe UI Symbol', 'DejaVu Sans', serif" font-size="63.6" fill="#FFFFFF" opacity="0.4">♟︎</text>
+<text x="189.0" y="508.4" text-anchor="middle" dominant-baseline="central" font-family="'Apple Symbols', 'Segoe UI Symbol', 'DejaVu Sans', serif" font-size="63.6" fill="#FFFFFF" opacity="0.4">♟︎</text>
+<circle cx="275.0" cy="247.0" r="37.0" fill="none" stroke="#FF5A5A" stroke-width="4.0"/>
+<g opacity="1.0"><polyline points="361.0,393.2 361.0,247.0 301.2,247.0" fill="none" stroke="#FFD34D" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/><polygon points="285.3,247.0 308.0,233.4 308.0,260.6" fill="#FFD34D"/></g>
+<text x="189.0" y="570.0" font-family="system-ui, -apple-system, Helvetica, sans-serif" font-size="22.0" font-weight="500" fill="#B8C4D6" text-anchor="middle" dominant-baseline="central">d</text>
+<text x="275.0" y="570.0" font-family="system-ui, -apple-system, Helvetica, sans-serif" font-size="22.0" font-weight="500" fill="#B8C4D6" text-anchor="middle" dominant-baseline="central">e</text>
+<text x="361.0" y="570.0" font-family="system-ui, -apple-system, Helvetica, sans-serif" font-size="22.0" font-weight="500" fill="#B8C4D6" text-anchor="middle" dominant-baseline="central">f</text>
+<text x="447.0" y="570.0" font-family="system-ui, -apple-system, Helvetica, sans-serif" font-size="22.0" font-weight="500" fill="#B8C4D6" text-anchor="middle" dominant-baseline="central">g</text>
+<text x="124.0" y="161.0" font-family="system-ui, -apple-system, Helvetica, sans-serif" font-size="22.0" font-weight="500" fill="#B8C4D6" text-anchor="middle" dominant-baseline="central">6</text>
+<text x="124.0" y="247.0" font-family="system-ui, -apple-system, Helvetica, sans-serif" font-size="22.0" font-weight="500" fill="#B8C4D6" text-anchor="middle" dominant-baseline="central">5</text>
+<text x="124.0" y="333.0" font-family="system-ui, -apple-system, Helvetica, sans-serif" font-size="22.0" font-weight="500" fill="#B8C4D6" text-anchor="middle" dominant-baseline="central">4</text>
+<text x="124.0" y="419.0" font-family="system-ui, -apple-system, Helvetica, sans-serif" font-size="22.0" font-weight="500" fill="#B8C4D6" text-anchor="middle" dominant-baseline="central">3</text>
+<text x="124.0" y="505.0" font-family="system-ui, -apple-system, Helvetica, sans-serif" font-size="22.0" font-weight="500" fill="#B8C4D6" text-anchor="middle" dominant-baseline="central">2</text>
+</svg>

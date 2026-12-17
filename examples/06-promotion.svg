@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+<rect width="600" height="600" fill="#000000"/>
+<text x="36.0" y="70.0" font-family="system-ui, -apple-system, Helvetica, sans-serif" font-size="54.0" font-weight="500" fill="#FFFFFF">e8=Q+</text>
+<text x="38.0" y="104.0" font-family="system-ui, -apple-system, Helvetica, sans-serif" font-size="24.0" fill="#9FE8FF">Pawn e7 → e8  ·  becomes queen  ·  check</text>
+<text x="565.0" y="66.0" text-anchor="end" font-family="system-ui, -apple-system, Helvetica, sans-serif" font-size="30.0" font-weight="500" fill="#FFD34D">+9.8</text>
+<rect x="58.0" y="177.0" width="104.0" height="104.0" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+<rect x="58.0" y="281.0" width="104.0" height="104.0" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+<rect x="58.0" y="385.0" width="104.0" height="104.0" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+<rect x="162.0" y="177.0" width="104.0" height="104.0" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+<rect x="162.0" y="281.0" width="104.0" height="104.0" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+<rect x="162.0" y="385.0" width="104.0" height="104.0" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+<rect x="266.0" y="177.0" width="104.0" height="104.0" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+<rect x="266.0" y="281.0" width="104.0" height="104.0" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+<rect x="266.0" y="385.0" width="104.0" height="104.0" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+<rect x="370.0" y="177.0" width="104.0" height="104.0" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+<rect x="370.0" y="281.0" width="104.0" height="104.0" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+<rect x="370.0" y="385.0" width="104.0" height="104.0" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+<rect x="474.0" y="177.0" width="104.0" height="104.0" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+<rect x="474.0" y="281.0" width="104.0" height="104.0" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+<rect x="474.0" y="385.0" width="104.0" height="104.0" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+<rect x="164.5" y="283.5" width="99.0" height="99.0" fill="#4FD1FF" fill-opacity="0.220" stroke="#4FD1FF" stroke-opacity="1.0" stroke-width="5.0"/>
+<rect x="164.5" y="179.5" width="99.0" height="99.0" fill="#7CFC8A" fill-opacity="0.220" stroke="#7CFC8A" stroke-opacity="1.0" stroke-width="5.0"/>
+<text x="422.0" y="233.2" text-anchor="middle" dominant-baseline="central" font-family="'Apple Symbols', 'Segoe UI Symbol', 'DejaVu Sans', serif" font-size="77.0" fill="#FF9E5E" opacity="1.0">♚︎</text>
+<text x="214.0" y="337.2" text-anchor="middle" dominant-baseline="central" font-family="'Apple Symbols', 'Segoe UI Symbol', 'DejaVu Sans', serif" font-size="77.0" fill="#FFFFFF" opacity="1.0">♟︎</text>
+<circle cx="422.0" cy="229.0" r="44.7" fill="none" stroke="#FF5A5A" stroke-width="4.0"/>
+<text x="214.0" y="233.2" text-anchor="middle" dominant-baseline="central" font-family="'Apple Symbols', 'Segoe UI Symbol', 'DejaVu Sans', serif" font-size="77.0" fill="#FFFFFF" opacity="0.35">♛︎</text>
+<g opacity="1.0"><polyline points="214.0,299.7 214.0,273.2" fill="none" stroke="#FFD34D" stroke-width="11.4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="214.0,254.0 230.5,281.4 197.5,281.4" fill="#FFD34D"/></g>
+<text x="110.0" y="511.0" font-family="system-ui, -apple-system, Helvetica, sans-serif" font-size="22.0" font-weight="500" fill="#B8C4D6" text-anchor="middle" dominant-baseline="central">d</text>
+<text x="214.0" y="511.0" font-family="system-ui, -apple-system, Helvetica, sans-serif" font-size="22.0" font-weight="500" fill="#B8C4D6" text-anchor="middle" dominant-baseline="central">e</text>
+<text x="318.0" y="511.0" font-family="system-ui, -apple-system, Helvetica, sans-serif" font-size="22.0" font-weight="500" fill="#B8C4D6" text-anchor="middle" dominant-baseline="central">f</text>
+<text x="422.0" y="511.0" font-family="system-ui, -apple-system, Helvetica, sans-serif" font-size="22.0" font-weight="500" fill="#B8C4D6" text-anchor="middle" dominant-baseline="central">g</text>
+<text x="526.0" y="511.0" font-family="system-ui, -apple-system, Helvetica, sans-serif" font-size="22.0" font-weight="500" fill="#B8C4D6" text-anchor="middle" dominant-baseline="central">h</text>
+<text x="36.0" y="229.0" font-family="system-ui, -apple-system, Helvetica, sans-serif" font-size="22.0" font-weight="500" fill="#B8C4D6" text-anchor="middle" dominant-baseline="central">8</text>
+<text x="36.0" y="333.0" font-family="system-ui, -apple-system, Helvetica, sans-serif" font-size="22.0" font-weight="500" fill="#B8C4D6" text-anchor="middle" dominant-baseline="central">7</text>
+<text x="36.0" y="437.0" font-family="system-ui, -apple-system, Helvetica, sans-serif" font-size="22.0" font-weight="500" fill="#B8C4D6" text-anchor="middle" dominant-baseline="central">6</text>
+</svg>

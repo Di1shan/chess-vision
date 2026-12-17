@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Chess Vision mini-board examples</title>
+<style>
+body { background:#141414; color:#ddd; font:14px system-ui, sans-serif; margin:24px; }
+h1 { font-weight:500; font-size:20px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:20px; }
+figure { margin:0; }
+.pair { display:flex; gap:8px; }
+.raw, .lens { width:50%; aspect-ratio:1; border-radius:8px; overflow:hidden; }
+.raw img, .lens img { width:100%; display:block; }
+.lens { background:#4a3a2e repeating-conic-gradient(#6e5139 0 25%, #8c7150 0 50%) 0 0/25% 25%; }
+.lens img { mix-blend-mode:screen; }
+figcaption { margin-top:6px; line-height:1.5; }
+figcaption small { color:#999; }
+</style></head><body>
+<h1>Mini-board examples</h1>
+<p>Left: what the glasses receive. Right: the same image blended over a real-looking board, the way a see-through display adds light (black disappears).</p>
+<div class="grid">
+<figure><div class="pair"><div class="raw"><img src="01-knight-capture.svg" alt=""></div><div class="lens"><img src="01-knight-capture.svg" alt=""></div></div><figcaption>Knight f3 takes e5<br><small>Knight f3 → e5  ·  takes pawn<br>Window: files d-g, ranks 2-6 · Context: none</small></figcaption></figure>
+<figure><div class="pair"><div class="raw"><img src="02-queen-mate.svg" alt=""></div><div class="lens"><img src="02-queen-mate.svg" alt=""></div></div><figcaption>Queen takes f7, mate<br><small>Queen h5 → f7  ·  takes pawn  ·  mate<br>Window: files c-h, ranks 3-8 · Context: e8 in check, c4 supports</small></figcaption></figure>
+<figure><div class="pair"><div class="raw"><img src="03-castle-kingside.svg" alt=""></div><div class="lens"><img src="03-castle-kingside.svg" alt=""></div></div><figcaption>Castle kingside<br><small>Castle kingside: king e1 → g1<br>Window: files d-h, ranks 1-4 · Context: f3 supports</small></figcaption></figure>
+<figure><div class="pair"><div class="raw"><img src="04-castle-queenside.svg" alt=""></div><div class="lens"><img src="04-castle-queenside.svg" alt=""></div></div><figcaption>Castle queenside<br><small>Castle queenside: king e1 → c1<br>Window: files a-f, ranks 1-3 · Context: d2 supports</small></figcaption></figure>
+<figure><div class="pair"><div class="raw"><img src="05-long-bishop.svg" alt=""></div><div class="lens"><img src="05-long-bishop.svg" alt=""></div></div><figcaption>Bishop b2 takes h8 (long move)<br><small>Bishop b2 → h8  ·  takes rook<br>Window: files a-h, ranks 1-8 (middle folded) · Context: a8 defends</small></figcaption></figure>
+<figure><div class="pair"><div class="raw"><img src="06-promotion.svg" alt=""></div><div class="lens"><img src="06-promotion.svg" alt=""></div></div><figcaption>Pawn promotes with check<br><small>Pawn e7 → e8  ·  becomes queen  ·  check<br>Window: files d-h, ranks 6-8 · Context: g8 in check</small></figcaption></figure>
+<figure><div class="pair"><div class="raw"><img src="07-en-passant.svg" alt=""></div><div class="lens"><img src="07-en-passant.svg" alt=""></div></div><figcaption>En passant<br><small>Pawn e5 → d6  ·  takes pawn<br>Window: files c-f, ranks 4-7 · Context: none</small></figcaption></figure>
+<figure><div class="pair"><div class="raw"><img src="08-knight-fork.svg" alt=""></div><div class="lens"><img src="08-knight-fork.svg" alt=""></div></div><figcaption>Knight fork: check and win the rook<br><small>Knight d5 → c7  ·  check<br>Window: files a-f, ranks 4-8 · Context: e8 in check, a8 threatened</small></figcaption></figure>
+<figure><div class="pair"><div class="raw"><img src="09-black-queen.svg" alt=""></div><div class="lens"><img src="09-black-queen.svg" alt=""></div></div><figcaption>Black to move (board from Black&#x27;s side)<br><small>Queen d8 → d5  ·  takes pawn<br>Window: files c-e, ranks 4-8 · Context: none</small></figcaption></figure>
+</div></body></html>
